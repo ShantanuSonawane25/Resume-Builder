@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="template.css"> </head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left"><a href="index.html">Resume Builder</a></div>
+            <div class="right">
+                <ul>
+                    <a href="index.html">
+                        <li>Home</li>
+                    </a>
+                    <a href="profile.html">
+                        <li>Profile</li>
+                    </a>
+                    <a href="templates.html">
+                        <li>Templates</li>
+                    </a>
+                    <a href="contact.html">
+                        <li>Contact Us</li>
+                    </a>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <section class="templates">
+        <div class="container">
+            <h2 class="section-title">Choose Your Resume Template</h2>
+            <div class="template-grid">
+
+                <!-- Template 1 -->
+                <div class="template-card">
+                    <img src="Modern Resume.jpg" alt="Modern Resume Template">
+                    <h3>Modern Resume</h3>
+                    <p>Clean and professional layout suitable for tech jobs.</p>
+                    <button class="btn" onclick="selectTemplate('modern')">Use This Template</button>
+                </div>
+
+                <!-- Template 2 -->
+                <div class="template-card">
+                    <img src="Creative Resume.jpg" alt="Creative Resume Template">
+                    <h3>Creative Resume</h3>
+                    <p>Stylish design with bold headers and highlights.</p>
+                    <button class="btn" onclick="selectTemplate('creative')">Use This Template</button>
+                </div>
+
+                <!-- Template 3 -->
+                <div class="template-card">
+                    <img src="Minimal Resume.jpg" alt="Minimal Resume Template">
+                    <h3>Minimal Resume</h3>
+                    <p>Simple, minimal look focused on readability.</p>
+                    <button class="btn" onclick="selectTemplate('minimal')">Use This Template</button>
+                </div>
+
+                <!-- Template 4 -->
+                <div class="template-card">
+                    <img src="Elegant Resume.jpg" alt="Elegant Resume Template">
+                    <h3>Elegant Resume</h3>
+                    <p>Classic, elegant style ideal for corporate jobs.</p>
+                    <button class="btn">Use This Template</button>
+                </div>
+
+                <!-- Template 5 -->
+                <div class="template-card">
+                    <img src="modern blue resume.png" alt="Modern Blue Resume Template">
+                    <h3>Modern Blue</h3>
+                    <p>Fresh modern design with blue highlights.</p>
+                    <button class="btn">Use This Template</button>
+                </div>
+
+                <!-- Template 6 -->
+                <div class="template-card">
+                    <img src="Infographic  resume.png" alt="Infographic Resume Template">
+                    <h3>Infographic Resume</h3>
+                    <p>Creative infographic-based resume for designers.</p>
+                    <button class="btn">Use This Template</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <div class="footer">
+        <div>
+            <p>&copy; 2025 Shantanu Sonawane. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com/ShantanuSonawane25" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/shantanu-sonawane-68aa602b7/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:sonawaneshantanu1012@gamil.com" target="_blank" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectTemplate(templateName) {
+            localStorage.setItem("resumeTemplate", templateName);
+            window.location.href = "resume.html"; // go to builder form
+        }
+    </script>
+
+</body>
+
+</html>

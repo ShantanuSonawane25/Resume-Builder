@@ -1,0 +1,205 @@
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #e0f7fa, #80deea, #26c6da);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative Background Shapes */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.15;
+}
+
+.hero::before {
+    width: 300px;
+    height: 300px;
+    background: #00bcd4;
+    top: -80px;
+    left: -80px;
+}
+
+.hero::after {
+    width: 400px;
+    height: 400px;
+    background: #0072ff;
+    bottom: -120px;
+    right: -100px;
+}
+
+/* Resume Box */
+.box {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    animation: glowPulse 2s infinite alternate;
+}
+@keyframes glowPulse {
+    from {
+        text-shadow: 0 0 5px rgba(0, 114, 255, 0.5);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(0, 114, 255, 0.9);
+    }
+}
+
+.header p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+}
+
+/* Progress Bar */
+.progress-container {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px auto;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #f1faff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 600px;
+}
+
+.progress-step {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active {
+    color: #0072ff;
+    font-weight: 600;
+}
+
+.progress-step::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    left: 0;
+    bottom: -8px;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active::after {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    border-radius: 2px;
+}
+
+/* Form Container */
+.form-container {
+    padding: 40px 50px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 40px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Inputs */
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+input,
+textarea,
+select {
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #26c6da;
+    box-shadow: 0 0 0 4px rgba(38, 198, 218, 0.15);
+    background: #fff;
+     animation: focusPop 0.3s ease;
+}
+
+@keyframes focusPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* Button */
+.btn {
+    display: block;
+    margin: 35px auto 0 auto;
+    padding: 15px 28px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    box-shadow: 0 6px 18px rgba(0, 114, 255, 0.3);
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="resume.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left"><a href="index.html">Resume Builder</a></div>
+            <div class="right">
+                <ul>
+                    <a href="index.html">
+                        <li>Home</li>
+                    </a>
+                    <a href="profile.html">
+                        <li>Profile</li>
+                    </a>
+                    <a href="templates.html">
+                        <li>Templates</li>
+                    </a>
+                    <a href="contact.html">
+                        <li>Contact Us</li>
+                    </a>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+    <div class="hero">
+        <div class="box">
+            <div class="header">
+                <h1>Create Your Resume</h1>
+                <p>Fill in the details and preview instantly </p>
+            </div>
+             <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-step active">Personal</div>
+                <div class="progress-step">Education</div>
+                <div class="progress-step">Skills</div>
+                <div class="progress-step">Experience</div>
+            </div>
+            <div class="form-container">
+                <form id="resumeForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="education">Education *</label>
+                            <textarea id="education" name="education" placeholder="e.g., Bachelor's in Computer Science"
+                                required></textarea>
+                            
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="skills">Skills (comma-separated) *</label>
+                            <input type="text" id="skills" name="skills" placeholder="e.g., JavaScript, Python, React"
+                                required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="experience">Work Experience *</label>
+                            <textarea id="experience" name="experience" placeholder="Describe your experience..."
+                                required></textarea>
+                        </div><div class="form-group full-width">
+                        <label for="projects">Projects</label>
+                        <textarea id="projects" name="projects"
+                            placeholder="List your projects with short descriptions..."></textarea>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="form-group full-width">
+                        <label for="certifications">Certifications</label>
+                        <textarea id="certifications" name="certifications"
+                            placeholder="e.g., AWS Certified, Google Data Analytics"></textarea>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-group full-width">
+                        <label for="languages">Languages</label>
+                        <input type="text" id="languages" name="languages"
+                            placeholder="e.g., English, Hindi, Marathi">
+                    </div>
+
+                    <!-- Hobbies / Interests -->
+                    <div class="form-group full-width">
+                        <label for="hobbies">Hobbies / Interests</label>
+                        <input type="text" id="hobbies" name="hobbies"
+                            placeholder="e.g., Reading, Music, Traveling">
+                    </div>
+
+
+
+                    </div>
+                    <button type="submit" class="btn btn-center">Generate Resume</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>
+            <p>&copy; 2025 Shantanu Sonawane. All rights reserved.</p>
+            <div class="social-links">
+                        <a href="https://github.com/ShantanuSonawane25" target="_blank" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shantanu-sonawane-68aa602b7/" target="_blank"
+                            title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:sonawaneshantanu1012@gamil.com" target="_blank" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const steps = document.querySelectorAll(".progress-step");
+    const inputs = document.querySelectorAll("#resumeForm input, #resumeForm textarea");
+
+    function updateProgress() {
+        let filled = 0;
+        let totalRequired = 0;
+
+        inputs.forEach(input => {
+            if (input.hasAttribute("required")) {
+                totalRequired++;
+                if (input.value.trim() !== "") {
+                    filled++;
+                }
+            }
+        });
+
+        // calculate percentage
+        let percentage = (filled / totalRequired) * 100;
+
+        // activate steps
+        steps.forEach((step, index) => {
+            const stepThreshold = ((index + 1) / steps.length) * 100;
+            if (percentage >= stepThreshold) {
+                step.classList.add("active");
+            } else {
+                step.classList.remove("active");
+            }
+        });
+    }
+
+    // Listen for input changes
+    inputs.forEach(input => {
+        input.addEventListener("input", updateProgress);
+    });
+});
+
+document.addEventListener("scroll", () => {
+    document.querySelectorAll(".form-group").forEach((el, index) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+        }
+    });
+});
+</script>
+
+</body>
+
+</html>

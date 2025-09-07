@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login / Sign Up</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #e0f7fa, #80deea, #26c6da);
+    }
+
+    .auth-box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      width: 320px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .auth-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border: 1px solid #007bff;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .link {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .link a {
+      color: #007bff;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-box">
+    <!-- Login Form -->
+    <div id="loginSection">
+      <h2>Login</h2>
+      <input type="text" id="loginUsername" placeholder="Username" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <div class="link">Don't have an account? <a onclick="toggleForm()">Sign Up</a></div>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signupSection" class="hidden">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupUsername" placeholder="Create username" />
+      <input type="password" id="signupPassword" placeholder="Create password" />
+      <button onclick="signUp()">Sign Up</button>
+      <div class="link">Already have an account? <a onclick="toggleForm()">Login</a></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleForm() {
+      document.getElementById("loginSection").classList.toggle("hidden");
+      document.getElementById("signupSection").classList.toggle("hidden");
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    function setUsers(users) {
+      localStorage.setItem("users", JSON.stringify(users));
+    }
+
+    function signUp() {
+      const username = document.getElementById("signupUsername").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+
+      if (!username || !password) {
+        alert("Please fill in both fields.");
+        return;
+      }
+
+      let users = getUsers();
+
+      // Check for duplicate username
+      if (users.some(user => user.username === username)) {
+        alert("Username already exists. Please choose another.");
+        return;
+      }
+
+      users.push({ username, password });
+      setUsers(users);
+
+      alert("Account created! Please login.");
+      toggleForm();
+    }
+
+    function login() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      let users = getUsers();
+      let match = users.find(user => user.username === username && user.password === password);
+
+      if (match) {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("loggedInUser", username); // optional: store current user
+        window.location.href = "profile.html";
+      } else {
+        alert("Invalid username or password.");
+      }
+    }
+  </script>
+</body>
+</html>

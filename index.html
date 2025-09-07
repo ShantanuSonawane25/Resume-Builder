@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left"><a href="index.html">Resume Builder</a></div>
+            <div class="right">
+                <ul>
+                    <a href="index.html">
+                        <li>Home</li>
+                    </a>
+                    <a href="profile.html">
+                        <li>Profile</li>
+                    </a>
+                    <a href="templates.html">
+                        <li>Templates</li>
+                    </a>
+                    <a href="contact.html">
+                        <li>Contact Us</li>
+                    </a>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="first-section">
+            <div class="left-section">
+                <h1>
+                    Build <span id="element"></span> Resumes
+                </h1>
+
+                <p>
+                    Welcome to our smart Resume Builder — your one-stop solution to create professional, ATS-friendly
+                    resumes in minutes. With an easy-to-use interface and powerful customization options, we help you
+                    showcase your skills, projects, and achievements in the best way possible. Whether you're a student,
+                    fresher, or experienced professional, our builder makes it simple to craft resumes that stand out
+                    and leave a lasting impression.
+                </p>
+                <button id="start-btn" onclick="window.location.href='resume.html'">Start Building Now</button>
+
+            </div>
+            <div class="right-section">
+                <img src="bg2.png"></img>
+            </div>
+
+        </section>
+        <hr style="border: 1px solid #17313E; margin: 20px 0;">
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2 class="section-title">Why Choose Our Resume Builder?</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <i class="fas fa-palette project-icon"></i>
+                    <h3>Multiple Templates</h3>
+                    <p>Choose from modern, creative, and elegant designs to match your style.</p>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-bolt project-icon"></i>
+                    <h3>Live Preview</h3>
+                    <p>Instantly see your resume update as you add your details.</p>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-download project-icon"></i>
+                    <h3>Easy Download</h3>
+                    <p>Save your resume as a PDF with just one click.</p>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-smile project-icon"></i>
+                    <h3>User-Friendly</h3>
+                    <p>Simple, intuitive interface designed for everyone.</p>
+                </div>
+            </div>
+        </section>
+        <hr style="border: 1px solid #17313E; margin: 20px 0;">
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <i class="fas fa-user-edit project-icon"></i>
+                    <h3>1. Enter Details</h3>
+                    <p>Fill in your personal, education, and professional information.</p>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-file-alt project-icon"></i>
+                    <h3>2. Pick a Template</h3>
+                    <p>Select from a wide variety of beautiful resume templates.</p>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-eye project-icon"></i>
+                    <h3>3. Preview & Download</h3>
+                    <p>Preview your resume and download it instantly in PDF format.</p>
+                </div>
+            </div>
+        </section>
+        <hr style="border: 1px solid #17313E; margin: 20px 0;">
+
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Templates</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+
+                        <h3>Modern Template</h3>
+                        <p>Title: Modern Template
+                            Description:
+                            A sleek and stylish resume design with clean fonts, subtle colors, and icons. Balances
+                            professionalism with creativity, making it stand out while remaining ATS-friendly.
+                            Best For: IT professionals, engineers, managers.</p>
+
+                        <div class="project-links">
+                            <button class="temp-btn"><a href="templates.html">See More</a></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+
+                        <h3>Two-Column Template </h3>
+                        <p>Title: Two-Column Template
+                            Description:
+                            Compact and organized layout that splits details into two sections. Left for quick info
+                            (skills, contact) and right for detailed sections (experience, education, projects). Perfect
+                            for fitting more info on one page.
+                            Best For: Students, engineers, tech professionals with multiple projects.</p>
+
+                        <div class="project-links">
+                            <button class="temp-btn"><a href="templates.html">See More</a></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+
+                        <h3>Minimalist Template</h3>
+                        <p>Title: Minimalist Template
+                            Description:
+                            A clean, simple, and professional design with plenty of white space. Focuses entirely on
+                            content, making it easy for recruiters to scan within seconds.
+                            Best For: Freshers, interns, entry-level applicants.</p>
+
+                        <div class="project-links">
+                            <button class="temp-btn"><a href="templates.html">See More</a></button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <hr style="border: 1px solid #17313E; margin: 20px 0;">
+        <!-- Call To Action -->
+        <section class="cta">
+            <h2 class="section-title">🚀 Ready to Build Your Resume?</h2>
+            <div style="text-align:center;">
+                <button class="btn" onclick="window.location.href='resume.html'">Start Building Now</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="footer">
+        <div>
+            <p>&copy; 2025 Shantanu Sonawane. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com/ShantanuSonawane25" target="_blank" title="GitHub">
+                    <i class="fa-brands fa-github"></i>
+
+                </a>
+                <a href="https://www.linkedin.com/in/shantanu-sonawane-68aa602b7/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:sonawaneshantanu1012@gamil.com" target="_blank" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+        integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ["Professional", "Creative", "ATS-Friendly", "Job-Winning"],
+            typeSpeed: 50,
+            backSpeed: 50,
+            backDelay: 1500,
+            loop: true,
+            showcursor: false
+        });
+    </script>
+</body>
+
+</html>

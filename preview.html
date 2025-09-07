@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Resume</title>
+
+    <link rel="stylesheet" href="preview.css">
+    <script>
+  const template = localStorage.getItem("resumeTemplate") || "default";
+  if (template === "modern") {
+    document.write('<link rel="stylesheet" href="modern.css">');
+  } else if (template === "creative") {
+    document.write('<link rel="stylesheet" href="creative.css">');
+  } else if (template === "minimal") {
+    document.write('<link rel="stylesheet" href="minimal.css">');
+  } else {
+    document.write('<link rel="stylesheet" href="preview.css">');
+  }
+</script>
+
+</head>
+
+<body>
+    
+    <div id="resumePreview">
+        <div class="resume-header">
+            <div class="resume-name" id="name"></div>
+            <div class="resume-contact">
+                <span id="email"></span> | <span id="phone"></span>
+            </div>
+        </div>
+
+        <div class="resume-section" id="summarySection" style="display:none;">
+            <h3>Profile / Summary</h3>
+            <div class="resume-content" id="summary"></div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Education</h3>
+            <div class="resume-content" id="education"></div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Skills</h3>
+            <div class="skills-container" id="skills"></div>
+        </div>
+
+        <div class="resume-section">
+            <h3>Work Experience</h3>
+            <div class="resume-content" id="experience"></div>
+        </div>
+
+        <div class="resume-section" id="projectsSection" style="display:none;">
+            <h3>Projects</h3>
+            <div class="resume-content" id="projects"></div>
+        </div>
+
+        <div class="resume-section" id="certificationsSection" style="display:none;">
+            <h3>Certifications</h3>
+            <div class="resume-content" id="certifications"></div>
+        </div>
+
+        <div class="resume-section" id="achievementsSection" style="display:none;">
+            <h3>Achievements</h3>
+            <div class="resume-content" id="achievements"></div>
+        </div>
+
+        <div class="resume-section" id="languagesSection" style="display:none;">
+            <h3>Languages</h3>
+            <div class="resume-content" id="languages"></div>
+        </div>
+
+        <div class="resume-section" id="hobbiesSection" style="display:none;">
+            <h3>Hobbies</h3>
+            <div class="resume-content" id="hobbies"></div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">Print / Download</button>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('resumeData'));
+        if (data) {
+            document.getElementById('name').textContent = data.fullName;
+            document.getElementById('email').textContent = data.email;
+            document.getElementById('phone').textContent = data.phone;
+            document.getElementById('education').textContent = data.education;
+
+            // Skills
+            const skillContainer = document.getElementById('skills');
+            if (data.skills) {
+                data.skills.split(',').forEach(skill => {
+                    const span = document.createElement('span');
+                    span.className = 'skill-tag';
+                    span.textContent = skill.trim();
+                    skillContainer.appendChild(span);
+                });
+            }
+
+            
+            if (data.experience) {
+                document.getElementById('experience').innerHTML = data.experience.replace(/\n/g, '<br>');
+            }
+            if (data.projects) {
+                document.getElementById('projectsSection').style.display = "block";
+                document.getElementById('projects').innerHTML = data.projects.replace(/\n/g, '<br>');
+            }
+            if (data.certifications) {
+                document.getElementById('certificationsSection').style.display = "block";
+                document.getElementById('certifications').innerHTML = data.certifications.replace(/\n/g, '<br>');
+            }
+            if (data.achievements) {
+                document.getElementById('achievementsSection').style.display = "block";
+                document.getElementById('achievements').innerHTML = data.achievements.replace(/\n/g, '<br>');
+            }
+            if (data.languages) {
+                document.getElementById('languagesSection').style.display = "block";
+                document.getElementById('languages').textContent = data.languages;
+            }
+            if (data.hobbies) {
+                document.getElementById('hobbiesSection').style.display = "block";
+                document.getElementById('hobbies').textContent = data.hobbies;
+            }
+        } else {
+            document.body.innerHTML = '<h2>No resume data found.</h2>';
+        }
+
+
+       
+    </script>
+
+</body>
+
+</html>
