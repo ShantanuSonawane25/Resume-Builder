@@ -31,9 +31,12 @@ A **dynamic Resume Builder** web application built using **HTML, CSS, and JavaSc
 
 ## Screenshots 📸
 <img width="1899" height="968" alt="Screenshot 2025-09-08 024256" src="https://github.com/user-attachments/assets/fce2bdda-a9a4-4610-a39e-97f3a594e35a" />
-<img width="1898" height="853" alt="Screenshot 2025-09-08 024325" src="https://github.com/user-attachments/assets/ba543f86-d5f0-4244-82b3-5604b7638376" />
-<img width="1898" height="954" alt="Screenshot 2025-09-08 024400" src="https://github.com/user-attachments/assets/c50354a7-4867-43f0-82bb-3359cf538e9a" />
-<img width="1902" height="970" alt="Screenshot 2025-09-08 024423" src="https://github.com/user-attachments/assets/af8a2e65-69ae-41e8-998b-ac1d6aadb971" />
+<img width="1896" height="964" alt="image" src="https://github.com/user-attachments/assets/275aef0f-59a3-44e4-ba20-a7f016479c5b" />
+<img width="1902" height="973" alt="image" src="https://github.com/user-attachments/assets/de202c4a-8e75-4266-abfa-92a52892596e" />
+<img width="1898" height="965" alt="image" src="https://github.com/user-attachments/assets/237e0466-5b49-4995-80b0-80b16e3e23c7" />
+
+
+
 
 
 
